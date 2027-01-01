@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Portfolio</title>
+<style>
+  :root { color-scheme: light dark; --bg:#eef1f6; --card:#fff; --ink:#182033; --muted:#5b667c; --accent:#2f55d4; --line:#d5dbe7; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#141a28; --card:#1e2638; --ink:#edf0f7; --muted:#a6b0c5; --accent:#8fa8ff; --line:#323c55; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui, sans-serif; }
+  main { max-width:1100px; margin:auto; padding:48px 20px; }
+  h1 { margin:0 0 8px; font-size:2.4rem; }
+  p { margin:0 0 24px; color:var(--muted); }
+  input { width:100%; max-width:360px; padding:12px; margin-bottom:28px; font:inherit; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:8px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:20px; }
+  .card { display:block; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; text-decoration:none; color:inherit; }
+  .card:hover, .card:focus-visible { border-color:var(--accent); outline:2px solid var(--accent); }
+  .thumb { aspect-ratio:16/10; display:grid; place-items:center; position:relative; background:var(--line); font-size:3rem; font-weight:700; color:var(--muted); }
+  .thumb img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .name { padding:14px 16px; font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Product Portfolio</h1>
+  <p id="count"></p>
+  <input id="search" type="search" placeholder="Search projects" aria-label="Search projects">
+  <div class="grid" id="grid"></div>
+</main>
+
+<script>
+  // PASTE YOUR PROJECT LINKS HERE: one per line, in quotes, with a comma at the end.
+  const links = [
+    "https://jailerrajni1-lab.github.io/Tickets-Wallet/",
+    "https://jailerrajni1-lab.github.io/Wisely-split/",
+  ];
+
+  const grid = document.getElementById("grid");
+  const count = document.getElementById("count");
+
+  const projects = links.map(link => {
+    const url = new URL(link);
+    const parts = url.pathname.split("/").filter(p => p && !p.endsWith(".html"));
+    const slug = parts.pop() || url.hostname.split(".")[0];
+    const name = decodeURIComponent(slug).replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+    return { link, name, image: new URL("icon-512.png", url).href };
+  });
+
+  function show(list) {
+    grid.innerHTML = "";
+    count.textContent = list.length + (list.length === 1 ? " project" : " projects");
+    list.forEach(p => {
+      const card = document.createElement("a");
+      card.className = "card";
+      card.href = p.link;
+
+      const thumb = document.createElement("div");
+      thumb.className = "thumb";
+      thumb.textContent = p.name.charAt(0);
+
+      const img = document.createElement("img");
+      img.src = p.image;
+      img.alt = "";
+      img.onerror = () => img.remove();
+      thumb.appendChild(img);
+
+      const name = document.createElement("div");
+      name.className = "name";
+      name.textContent = p.name;
+
+      card.append(thumb, name);
+      grid.appendChild(card);
+    });
+  }
+
+  document.getElementById("search").addEventListener("input", e => {
+    const q = e.target.value.toLowerCase();
+    show(projects.filter(p => p.name.toLowerCase().includes(q)));
+  });
+
+  show(projects);
+</script>
+</body>
+</html>
