@@ -1,90 +1,334 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Product Portfolio</title>
-<style>
-  :root { color-scheme: light dark; --bg:#eef1f6; --card:#fff; --ink:#182033; --muted:#5b667c; --accent:#2f55d4; --line:#d5dbe7; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#141a28; --card:#1e2638; --ink:#edf0f7; --muted:#a6b0c5; --accent:#8fa8ff; --line:#323c55; }
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui, sans-serif; }
-  main { max-width:1100px; margin:auto; padding:48px 20px; }
-  h1 { margin:0 0 8px; font-size:2.4rem; }
-  p { margin:0 0 24px; color:var(--muted); }
-  input { width:100%; max-width:360px; padding:12px; margin-bottom:28px; font:inherit; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:8px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:20px; }
-  .card { display:block; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; text-decoration:none; color:inherit; }
-  .card:hover, .card:focus-visible { border-color:var(--accent); outline:2px solid var(--accent); }
-  .thumb { aspect-ratio:16/10; display:grid; place-items:center; position:relative; background:var(--line); font-size:3rem; font-weight:700; color:var(--muted); }
-  .thumb img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  .name { padding:14px 16px; font-weight:600; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fb">
+  <meta name="description" content="A portfolio of web apps and projects built by Varun G.">
+  <title>Varun G | Product Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f7f8fb;
+      --surface: #fff;
+      --ink: #172033;
+      --muted: #697386;
+      --line: #e6e9f0;
+      --accent: #3157c8;
+      --accent-soft: #edf1ff;
+      --shadow: 0 12px 34px rgba(25, 38, 70, .055);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--page); color: var(--ink);
+      font: 15px/1.65 "DM Sans", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .shell { width: min(1080px, calc(100% - 48px)); margin: 0 auto; }
+    .site-header { padding: 25px 0 48px; }
+    .topline { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 700; letter-spacing: -.02em; }
+    .brand-mark {
+      width: 35px; height: 35px; display: grid; place-items: center;
+      border-radius: 11px; color: #fff; background: var(--ink);
+      font: 800 14px "Manrope", sans-serif;
+    }
+    .top-note { color: var(--muted); font-size: 13px; }
+    .hero-grid {
+      display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr);
+      gap: 26px; align-items: stretch; padding-top: 48px;
+    }
+    .hero-copy { padding: 17px 0 10px; }
+    .eyebrow { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    h1 {
+      max-width: 650px; margin: 13px 0 14px;
+      font: 800 clamp(38px, 5.5vw, 59px)/1.08 "Manrope", sans-serif;
+      letter-spacing: -.055em;
+    }
+    .intro { max-width: 590px; margin: 0; color: var(--muted); font-size: 17px; }
+    .about-card {
+      padding: 25px; border: 1px solid var(--line); border-radius: 18px;
+      background: var(--surface); box-shadow: 0 5px 18px rgba(25, 38, 70, .025);
+    }
+    .about-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 13px; }
+    .about-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .about-heading h2 { margin: 0; font: 700 15px "Manrope", sans-serif; letter-spacing: -.01em; }
+    .about-copy { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+    .contact-link {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 11px;
+      border: 1px solid var(--line); border-radius: 10px; background: #fff;
+      color: var(--ink); text-decoration: none; font-size: 12px; font-weight: 700;
+      transition: .2s ease;
+    }
+    .contact-link:hover, .contact-link:focus-visible {
+      color: var(--accent); border-color: #cbd5ff; background: var(--accent-soft); outline: none;
+    }
+    .contact-link svg { width: 15px; height: 15px; flex: 0 0 auto; }
+    main { padding-bottom: 28px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin: 0 0 18px; }
+    .section-title { margin: 0; font: 700 21px "Manrope", sans-serif; letter-spacing: -.025em; }
+    #count { color: var(--muted); font-size: 13px; white-space: nowrap; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+    .search-wrap { position: relative; width: min(100%, 380px); }
+    .search-wrap svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #8791a3; }
+    input[type="search"] {
+      width: 100%; height: 45px; padding: 0 15px 0 42px; border: 1px solid var(--line);
+      border-radius: 11px; background: var(--surface); color: var(--ink); font: inherit; outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    input[type="search"]:focus { border-color: #9aabeb; box-shadow: 0 0 0 4px var(--accent-soft); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; align-items: start; }
+    .project-card {
+      min-width: 0; padding: 17px; border: 1px solid var(--line); border-radius: 16px;
+      background: var(--surface); box-shadow: 0 2px 8px rgba(25, 38, 70, .018);
+      transition: box-shadow .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .project-card:hover, .project-card.is-expanded {
+      border-color: #cbd5e5; box-shadow: var(--shadow);
+    }
+    .project-summary { display: flex; align-items: center; gap: 15px; min-width: 0; }
+    .app-icon {
+      position: relative; display: grid; place-items: center; flex: 0 0 64px;
+      width: 64px; height: 64px; overflow: hidden; border-radius: 15px;
+      background: var(--icon-bg, #edf1f7); color: var(--icon-fg, #25324a);
+      font: 800 21px "Manrope", sans-serif; letter-spacing: -.04em;
+    }
+    .app-icon img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 3px; background: transparent; }
+    .project-copy { min-width: 0; flex: 1; }
+    .project-copy h3 { margin: 0; font: 700 16px "Manrope", sans-serif; letter-spacing: -.02em; }
+    .project-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+    .project-info, .project-launch {
+      display: grid; place-items: center; flex: 0 0 32px; width: 32px; height: 32px;
+      padding: 0; border: 1px solid var(--line); border-radius: 50%;
+      background: #fff; color: #65728a; text-decoration: none;
+      transition: .2s ease;
+    }
+    .project-info { cursor: pointer; font: 700 15px "Manrope", sans-serif; }
+    .project-info:hover, .project-info:focus-visible, .project-info[aria-expanded="true"],
+    .project-launch:hover, .project-launch:focus-visible {
+      color: var(--accent); border-color: #cbd5ff; background: var(--accent-soft); outline: none;
+    }
+    .project-info:focus-visible, .project-launch:focus-visible { box-shadow: 0 0 0 3px var(--accent-soft); }
+    .project-launch svg { width: 15px; height: 15px; }
+    .project-description {
+      margin: 15px 0 0; padding: 13px 2px 1px 79px; border-top: 1px solid var(--line);
+      color: var(--muted); font-size: 13px; line-height: 1.65;
+      animation: reveal-description .18s ease-out;
+    }
+    .project-description[hidden] { display: none; }
+    @keyframes reveal-description {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .empty { grid-column: 1 / -1; padding: 38px 20px; text-align: center; border: 1px dashed var(--line); border-radius: 15px; color: var(--muted); }
+    footer { margin-top: 42px; padding: 21px 0 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 23px; padding-top: 38px; }
+      .hero-copy { padding-top: 4px; }
+      .about-card { max-width: none; }
+    }
+    @media (max-width: 600px) {
+      .shell { width: min(100% - 32px, 1080px); }
+      .site-header { padding: 20px 0 36px; }
+      .top-note { display: none; }
+      .hero-grid { padding-top: 34px; }
+      .intro { font-size: 15px; }
+      .grid { grid-template-columns: 1fr; gap: 11px; }
+      .project-card { padding: 15px; gap: 13px; }
+      .app-icon { flex-basis: 56px; width: 56px; height: 56px; border-radius: 13px; }
+      .section-head { align-items: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
 </head>
 <body>
-<main>
-  <h1>Product Portfolio</h1>
-  <p id="count"></p>
-  <input id="search" type="search" placeholder="Search projects" aria-label="Search projects">
-  <div class="grid" id="grid"></div>
-</main>
+  <header class="site-header">
+    <div class="shell">
+      <div class="topline">
+        <div class="brand"><span class="brand-mark">VG</span><span>Varun G</span></div>
+        <span class="top-note">Selected work · Web applications</span>
+      </div>
+      <div class="hero-grid">
+        <section class="hero-copy" aria-labelledby="page-title">
+          <div class="eyebrow">A collection of things I've built</div>
+          <h1 id="page-title">Useful ideas, built into products.</h1>
+          <p class="intro">A growing collection of web apps, experiments and tools. Explore a project below to see what it does.</p>
+        </section>
+        <aside class="about-card" aria-labelledby="about-title">
+          <div class="about-heading"><span class="about-dot"></span><h2 id="about-title">About me</h2></div>
+          <p class="about-copy" id="about-copy"></p>
+          <nav class="contact-links" id="contact-links" aria-label="Contact links"></nav>
+        </aside>
+      </div>
+    </div>
+  </header>
 
-<script>
-  // PASTE YOUR PROJECT LINKS HERE: one per line, in quotes, with a comma at the end.
-  const links = [
-    "https://jailerrajni1-lab.github.io/Tickets-Wallet/",
-    "https://jailerrajni1-lab.github.io/Wisely-split/",
-    "https://jailerrajni1-lab.github.io/108-Divya-Desams/",
-    "https://jailerrajni1-lab.github.io/Nidra-Sleep/",
-    "https://jailerrajni1-lab.github.io/Tattvavada/",
-  ];
+  <main class="shell">
+    <div class="section-head">
+      <h2 class="section-title">Explore projects</h2>
+      <span id="count" aria-live="polite"></span>
+    </div>
+    <div class="toolbar">
+      <label class="search-wrap">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input id="search" type="search" placeholder="Search projects..." aria-label="Search projects">
+      </label>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
 
-  const grid = document.getElementById("grid");
-  const count = document.getElementById("count");
+  <footer>
+    <div class="shell footer-inner">
+      <span>© <span id="year"></span> Varun G</span>
+      <span>Designed and built with care.</span>
+    </div>
+  </footer>
 
-  const projects = links.map(link => {
-    const url = new URL(link);
-    const parts = url.pathname.split("/").filter(p => p && !p.endsWith(".html"));
-    const slug = parts.pop() || url.hostname.split(".")[0];
-    const name = decodeURIComponent(slug).replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
-    return { link, name, image: new URL("icon-512.png", url).href };
-  });
+  <script>
+    // PROFILE: Personal introduction and clickable contact details.
+    const profile = {
+      about: "I'm Varun G, currently pursuing CA Final. I enjoy converting ideas into practical projects — building useful web apps, tools and experiments along the way.",
+      linkedin: "https://www.linkedin.com/in/varun-guruprasad/",
+      email: "varunguruprasad52@gmail.com"
+    };
 
-  function show(list) {
-    grid.innerHTML = "";
-    count.textContent = list.length + (list.length === 1 ? " project" : " projects");
-    list.forEach(p => {
-      const card = document.createElement("a");
-      card.className = "card";
-      card.href = p.link;
+    // PROJECTS: App icons are retained. Each project loads icon-512.png from its app URL.
+    // If an app does not have that image, the project initials appear instead.
+    const projects = [
+      { name: "Tickets Wallet",   bg: "#152e78", fg: "#ffffff", link: "https://jailerrajni1-lab.github.io/Tickets-Wallet/",   about: "Upload KSRTC or IRCTC tickets with your ID to generate a handy placard with all the key travel details." },
+      { name: "Wisely Split",     bg: "#167d5a", fg: "#ffffff", link: "https://jailerrajni1-lab.github.io/Wisely-split/",     about: "Split expenses with friends without Splitwise-style credit limits or usage restrictions." },
+      { name: "108 Divya Desams", bg: "#1b0a06", fg: "#e8b658", link: "https://jailerrajni1-lab.github.io/108-Divya-Desams/", about: "Plan your visits to all 108 Divya Desams praised by the Alvars, with a companion for your pilgrimage." },
+      { name: "Nidra Sleep",      bg: "#f3d89a", fg: "#0b1028", link: "https://jailerrajni1-lab.github.io/Nidra-Sleep/",      about: "Track your sleep time and keep an eye on your daily sleep routine." },
+      { name: "Tattvavada",       bg: "#fbf5e9", fg: "#7c2f06", link: "https://jailerrajni1-lab.github.io/Tattvavada/",       about: "A space to learn shlokas and stotras, inspired by my brother’s weekend teaching sessions." }
+    ];
 
-      const thumb = document.createElement("div");
-      thumb.className = "thumb";
-      thumb.textContent = p.name.charAt(0);
+    const grid = document.getElementById("grid");
+    const search = document.getElementById("search");
 
-      const img = document.createElement("img");
-      img.src = p.image;
-      img.alt = "";
-      img.onerror = () => img.remove();
-      thumb.appendChild(img);
+    function makeContactLink(label, href, iconMarkup, external = false) {
+      const link = document.createElement("a");
+      link.className = "contact-link";
+      link.href = href;
+      link.innerHTML = iconMarkup + `<span>${label}</span>`;
+      if (external) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
+      return link;
+    }
 
-      const name = document.createElement("div");
-      name.className = "name";
-      name.textContent = p.name;
+    function renderProfile() {
+      document.getElementById("about-copy").textContent = profile.about;
+      const links = document.getElementById("contact-links");
+      links.replaceChildren();
+      if (profile.linkedin.trim()) {
+        const linkedInIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2ZM8.3 18H5.9V9.7h2.4ZM7.1 8.6a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8ZM18.1 18h-2.4v-4c0-1-.02-2.2-1.35-2.2s-1.56 1.05-1.56 2.13V18h-2.4V9.7h2.3v1.13h.04c.32-.6 1.1-1.25 2.27-1.25 2.43 0 2.88 1.6 2.88 3.68Z"/></svg>';
+        links.appendChild(makeContactLink("LinkedIn", profile.linkedin, linkedInIcon, true));
+      }
+      if (profile.email.trim()) {
+        const emailIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
+        links.appendChild(makeContactLink(profile.email.trim(), `mailto:${profile.email.trim()}`, emailIcon));
+      }
+    }
 
-      card.append(thumb, name);
-      grid.appendChild(card);
-    });
-  }
+    function renderProjects(list) {
+      grid.replaceChildren();
+      document.getElementById("count").textContent = `${list.length} ${list.length === 1 ? "project" : "projects"}`;
+      if (!list.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "No projects found. Try a different search.";
+        grid.appendChild(empty);
+        return;
+      }
 
-  document.getElementById("search").addEventListener("input", e => {
-    const q = e.target.value.toLowerCase();
-    show(projects.filter(p => p.name.toLowerCase().includes(q)));
-  });
+      list.forEach((project, index) => {
+        const card = document.createElement("article");
+        card.className = "project-card";
 
-  show(projects);
-</script>
+        const summary = document.createElement("div");
+        summary.className = "project-summary";
+
+        const icon = document.createElement("div");
+        icon.className = "app-icon";
+        icon.style.setProperty("--icon-bg", project.bg || "#edf1f7");
+        icon.style.setProperty("--icon-fg", project.fg || "#25324a");
+        icon.textContent = project.name.split(/\s+/).slice(0, 2).map(word => word[0]).join("").toUpperCase();
+
+        const image = document.createElement("img");
+        image.alt = "";
+        image.src = new URL("icon-512.png", project.link).href;
+        image.onerror = () => image.remove();
+        icon.appendChild(image);
+
+        const copy = document.createElement("div");
+        copy.className = "project-copy";
+        const title = document.createElement("h3");
+        title.textContent = project.name;
+        copy.appendChild(title);
+
+        const actions = document.createElement("div");
+        actions.className = "project-actions";
+
+        const descriptionId = `project-description-${index}`;
+        const infoButton = document.createElement("button");
+        infoButton.type = "button";
+        infoButton.className = "project-info";
+        infoButton.textContent = "i";
+        infoButton.setAttribute("aria-expanded", "false");
+        infoButton.setAttribute("aria-controls", descriptionId);
+        infoButton.setAttribute("aria-label", `Show description for ${project.name}`);
+
+        const launchLink = document.createElement("a");
+        launchLink.className = "project-launch";
+        launchLink.href = project.link;
+        launchLink.target = "_blank";
+        launchLink.rel = "noopener noreferrer";
+        launchLink.setAttribute("aria-label", `Open ${project.name} in a new tab`);
+        launchLink.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+        const description = document.createElement("p");
+        description.className = "project-description";
+        description.id = descriptionId;
+        description.textContent = project.about || "Project details coming soon.";
+        description.hidden = true;
+
+        infoButton.addEventListener("click", () => {
+          const isExpanded = infoButton.getAttribute("aria-expanded") === "true";
+          infoButton.setAttribute("aria-expanded", String(!isExpanded));
+          infoButton.setAttribute("aria-label", `${isExpanded ? "Show" : "Hide"} description for ${project.name}`);
+          description.hidden = isExpanded;
+          card.classList.toggle("is-expanded", !isExpanded);
+        });
+
+        actions.append(infoButton, launchLink);
+        summary.append(icon, copy, actions);
+        card.append(summary, description);
+        grid.appendChild(card);
+      });
+    }
+
+    function updateProjects() {
+      const query = search.value.trim().toLowerCase();
+      const visible = projects.filter(project =>
+        `${project.name} ${project.about}`.toLowerCase().includes(query)
+      );
+      renderProjects(visible);
+    }
+
+    search.addEventListener("input", updateProjects);
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderProfile();
+    updateProjects();
+  </script>
 </body>
 </html>
